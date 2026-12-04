@@ -8,7 +8,12 @@ import {
   fetchPartnerProducts,
 } from "@/services/productService";
 
-export const usePartners = (organizationId: string, page: number = 1, limit: number = 10, search?: string) => {
+export const usePartners = (
+  organizationId: string,
+  page: number = 1,
+  limit: number = 10,
+  search?: string,
+) => {
   return useQuery({
     queryKey: ["partners", organizationId, page, limit, search],
     queryFn: () => fetchPartners(organizationId, page, limit, search),
@@ -24,7 +29,10 @@ export const usePartner = (organizationId: string, partnerId: string) => {
   });
 };
 
-export const usePartnerProducts = (organizationId: string, partnerId: string) => {
+export const usePartnerProducts = (
+  organizationId: string,
+  partnerId: string,
+) => {
   return useQuery({
     queryKey: ["partnerProducts", organizationId, partnerId],
     queryFn: () => fetchPartnerProducts(organizationId, partnerId),
@@ -78,9 +86,12 @@ export const useUpdatePartner = () => {
       };
     }) => updatePartner(organizationId, partnerId, payload),
     onSuccess: (_, { organizationId, partnerId }) => {
-      queryClient.setQueryData(["partner", organizationId, partnerId], (prev: unknown) => ({
-        ...prev,
-      }));
+      queryClient.setQueryData(
+        ["partner", organizationId, partnerId],
+        (prev: unknown) => ({
+          ...prev,
+        }),
+      );
       queryClient.invalidateQueries({
         queryKey: ["partners", organizationId],
       });
@@ -95,8 +106,13 @@ export const useDeletePartner = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ organizationId, partnerId }: { organizationId: string; partnerId: string }) =>
-      deletePartner(organizationId, partnerId),
+    mutationFn: ({
+      organizationId,
+      partnerId,
+    }: {
+      organizationId: string;
+      partnerId: string;
+    }) => deletePartner(organizationId, partnerId),
     onSuccess: (_, { organizationId, partnerId }) => {
       queryClient.removeQueries({
         queryKey: ["partner", organizationId, partnerId],

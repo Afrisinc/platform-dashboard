@@ -50,7 +50,12 @@ export function AddProductToOrganizationDialog({
     callbackInput: "",
   });
 
-  const { data: partnersData } = usePartners(organizationId, 1, 50, partnerSearch);
+  const { data: partnersData } = usePartners(
+    organizationId,
+    1,
+    50,
+    partnerSearch,
+  );
   const partners = partnersData?.partners || [];
 
   const filteredPartners = useMemo(() => {
@@ -58,7 +63,7 @@ export function AddProductToOrganizationDialog({
     return partners.filter(
       (p) =>
         p.name.toLowerCase().includes(partnerSearch.toLowerCase()) ||
-        p.email?.toLowerCase().includes(partnerSearch.toLowerCase())
+        p.email?.toLowerCase().includes(partnerSearch.toLowerCase()),
     );
   }, [partners, partnerSearch]);
 
@@ -204,7 +209,9 @@ export function AddProductToOrganizationDialog({
             </div>
 
             <AlertDialogFooter>
-              <AlertDialogCancel onClick={handleClose}>Cancel</AlertDialogCancel>
+              <AlertDialogCancel onClick={handleClose}>
+                Cancel
+              </AlertDialogCancel>
             </AlertDialogFooter>
           </>
         )}
@@ -356,15 +363,16 @@ export function AddProductToOrganizationDialog({
                   placeholder="https://analytics.yourorg.com"
                   value={formData.baseUrl}
                   onChange={(e) =>
-                    setFormData((prev) => ({ ...prev, baseUrl: e.target.value }))
+                    setFormData((prev) => ({
+                      ...prev,
+                      baseUrl: e.target.value,
+                    }))
                   }
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">
-                  Allowed Callbacks
-                </label>
+                <label className="text-sm font-medium">Allowed Callbacks</label>
                 <div className="flex gap-2">
                   <Input
                     placeholder="https://yourorg.com/auth/callback"

@@ -1,4 +1,11 @@
-export { usePartners, usePartner, usePartnerProducts, useCreatePartner, useUpdatePartner, useDeletePartner } from "./usePartner";
+export {
+  usePartners,
+  usePartner,
+  usePartnerProducts,
+  useCreatePartner,
+  useUpdatePartner,
+  useDeletePartner,
+} from "./usePartner";
 export {
   usePlatformOrganizationProducts,
   useRoles,

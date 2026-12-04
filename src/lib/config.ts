@@ -7,7 +7,8 @@ let config: RuntimeConfig | null = null;
 let configLoaded = false;
 
 const getEnv = (key: string) => {
-  const runtime = (window as unknown as Record<string, Record<string, string>>).__ENV__?.[key];
+  const runtime = (window as unknown as Record<string, Record<string, string>>)
+    .__ENV__?.[key];
   if (runtime && !runtime.startsWith("__")) return runtime;
   return import.meta.env[key as keyof ImportMetaEnv] as string;
 };

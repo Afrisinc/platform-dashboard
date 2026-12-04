@@ -12,18 +12,23 @@ export function getErrorMessage(error: unknown): string {
   if (err?.response?.data) {
     const data = err.response.data as Record<string, unknown>;
 
-    if (data.error_msg && typeof data.error_msg === "string") return data.error_msg;
-    if (data.resp_msg && typeof data.resp_msg === "string") return data.resp_msg;
+    if (data.error_msg && typeof data.error_msg === "string")
+      return data.error_msg;
+    if (data.resp_msg && typeof data.resp_msg === "string")
+      return data.resp_msg;
     if (data.message && typeof data.message === "string") return data.message;
     if (typeof data.error === "string") return data.error;
     if (data.error && typeof data.error === "object") {
       const errorObj = data.error as Record<string, unknown>;
-      if (errorObj.message && typeof errorObj.message === "string") return errorObj.message;
+      if (errorObj.message && typeof errorObj.message === "string")
+        return errorObj.message;
     }
     if (data.data && typeof data.data === "object") {
       const dataObj = data.data as Record<string, unknown>;
-      if (dataObj.error && typeof dataObj.error === "string") return dataObj.error;
-      if (dataObj.message && typeof dataObj.message === "string") return dataObj.message;
+      if (dataObj.error && typeof dataObj.error === "string")
+        return dataObj.error;
+      if (dataObj.message && typeof dataObj.message === "string")
+        return dataObj.message;
     }
 
     if (typeof data === "string") return data;

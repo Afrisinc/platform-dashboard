@@ -7,7 +7,9 @@ interface FormFieldProps {
   required?: boolean;
   children?: ReactNode;
   value?: string;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onChange?: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => void;
   type?: "text" | "email" | "tel" | "number" | "textarea";
   placeholder?: string;
   disabled?: boolean;
@@ -30,26 +32,27 @@ export function FormField({
         {label}
         {required && <span className="text-red-600"> *</span>}
       </label>
-      {children || (type === "textarea" ? (
-        <textarea
-          id={htmlFor}
-          value={value}
-          onChange={onChange}
-          placeholder={placeholder}
-          disabled={disabled}
-          className="w-full px-3 py-2 border rounded-md text-sm disabled:bg-gray-50"
-          rows={3}
-        />
-      ) : (
-        <Input
-          id={htmlFor}
-          type={type}
-          value={value}
-          onChange={onChange}
-          placeholder={placeholder}
-          disabled={disabled}
-        />
-      ))}
+      {children ||
+        (type === "textarea" ? (
+          <textarea
+            id={htmlFor}
+            value={value}
+            onChange={onChange}
+            placeholder={placeholder}
+            disabled={disabled}
+            className="w-full px-3 py-2 border rounded-md text-sm disabled:bg-gray-50"
+            rows={3}
+          />
+        ) : (
+          <Input
+            id={htmlFor}
+            type={type}
+            value={value}
+            onChange={onChange}
+            placeholder={placeholder}
+            disabled={disabled}
+          />
+        ))}
     </div>
   );
 }

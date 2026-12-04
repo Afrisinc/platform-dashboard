@@ -30,8 +30,14 @@ export const SITE_SEO: SiteSEO = {
 
 const FB_APP_ID: string = (() => {
   try {
-    if (typeof import.meta !== "undefined" && (import.meta as unknown as Record<string, Record<string, string>>).env) {
-      return (import.meta as unknown as Record<string, Record<string, string>>).env.VITE_FB_APP_ID || "";
+    if (
+      typeof import.meta !== "undefined" &&
+      (import.meta as unknown as Record<string, Record<string, string>>).env
+    ) {
+      return (
+        (import.meta as unknown as Record<string, Record<string, string>>).env
+          .VITE_FB_APP_ID || ""
+      );
     }
   } catch {
     // not in Vite context

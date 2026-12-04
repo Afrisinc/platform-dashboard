@@ -449,8 +449,18 @@ export async function updateOrganizationProduct(
     name?: string;
     description?: string;
     baseUrl?: string;
-    status?: "PROVISIONING" | "ACTIVE" | "SUSPENDED" | "DEPRECATED" | "COMING_SOON";
-    enrollmentStatus?: "PROVISIONING" | "ACTIVE" | "SUSPENDED" | "DEPRECATED" | "COMING_SOON";
+    status?:
+      | "PROVISIONING"
+      | "ACTIVE"
+      | "SUSPENDED"
+      | "DEPRECATED"
+      | "COMING_SOON";
+    enrollmentStatus?:
+      | "PROVISIONING"
+      | "ACTIVE"
+      | "SUSPENDED"
+      | "DEPRECATED"
+      | "COMING_SOON";
     plan?: "FREE" | "PRO" | "ENTERPRISE";
   },
 ): Promise<OrganizationProduct> {

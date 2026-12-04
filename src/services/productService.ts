@@ -9,9 +9,13 @@ import type {
   MemberProductAccess,
 } from "@/types/product";
 
-export async function fetchOrganizationProducts(organizationId: string): Promise<OrganizationProduct[]> {
+export async function fetchOrganizationProducts(
+  organizationId: string,
+): Promise<OrganizationProduct[]> {
   try {
-    const response = await apiClient().get(`/auth/organizations/${organizationId}/products`);
+    const response = await apiClient().get(
+      `/auth/organizations/${organizationId}/products`,
+    );
     if (!response.data.success) throw new Error(response.data.resp_msg);
     return response.data.data?.products || [];
   } catch (error) {
@@ -41,11 +45,11 @@ export async function fetchUserProducts() {
 
 export async function fetchMemberProducts(
   organizationId: string,
-  userId: string
+  userId: string,
 ): Promise<MemberProductAccess[]> {
   try {
     const response = await apiClient().get(
-      `/auth/organizations/${organizationId}/members/${userId}/products`
+      `/auth/organizations/${organizationId}/members/${userId}/products`,
     );
     if (!response.data.success) throw new Error(response.data.resp_msg);
     return response.data.data?.products || [];
@@ -58,12 +62,12 @@ export async function grantMemberProductAccess(
   organizationId: string,
   userId: string,
   productCode: string,
-  roleId?: string
+  roleId?: string,
 ): Promise<MemberProductAccess> {
   try {
     const response = await apiClient().post(
       `/auth/organizations/${organizationId}/members/${userId}/products/${productCode}`,
-      { role_id: roleId }
+      { role_id: roleId },
     );
     if (!response.data.success) throw new Error(response.data.resp_msg);
     return response.data.data;
@@ -75,11 +79,11 @@ export async function grantMemberProductAccess(
 export async function revokeMemberProductAccess(
   organizationId: string,
   userId: string,
-  productCode: string
+  productCode: string,
 ): Promise<void> {
   try {
     const response = await apiClient().delete(
-      `/auth/organizations/${organizationId}/members/${userId}/products/${productCode}`
+      `/auth/organizations/${organizationId}/members/${userId}/products/${productCode}`,
     );
     if (!response.data.success) throw new Error(response.data.resp_msg);
   } catch (error) {
@@ -87,9 +91,13 @@ export async function revokeMemberProductAccess(
   }
 }
 
-export async function getOrganizationProductAccess(organizationId: string): Promise<MemberProductAccess[]> {
+export async function getOrganizationProductAccess(
+  organizationId: string,
+): Promise<MemberProductAccess[]> {
   try {
-    const response = await apiClient().get(`/auth/organizations/${organizationId}/product-access`);
+    const response = await apiClient().get(
+      `/auth/organizations/${organizationId}/product-access`,
+    );
     if (!response.data.success) throw new Error(response.data.resp_msg);
     return response.data.data?.access || [];
   } catch (error) {
@@ -105,10 +113,13 @@ export async function createPartner(
     phone?: string;
     location?: string;
     description?: string;
-  }
+  },
 ): Promise<Partner> {
   try {
-    const response = await apiClient().post(`/auth/organizations/${organizationId}/partners`, payload);
+    const response = await apiClient().post(
+      `/auth/organizations/${organizationId}/partners`,
+      payload,
+    );
     if (!response.data.success) throw new Error(response.data.resp_msg);
     return response.data.data;
   } catch (error) {
@@ -120,7 +131,7 @@ export async function fetchPartners(
   organizationId: string,
   page: number = 1,
   limit: number = 10,
-  search?: string
+  search?: string,
 ): Promise<PartnerListResponse> {
   try {
     const params = new URLSearchParams({
@@ -129,7 +140,9 @@ export async function fetchPartners(
     });
     if (search) params.append("search", search);
 
-    const response = await apiClient().get(`/auth/organizations/${organizationId}/partners?${params.toString()}`);
+    const response = await apiClient().get(
+      `/auth/organizations/${organizationId}/partners?${params.toString()}`,
+    );
     if (!response.data.success) throw new Error(response.data.resp_msg);
     return response.data.data;
   } catch (error) {
@@ -137,9 +150,14 @@ export async function fetchPartners(
   }
 }
 
-export async function fetchPartner(organizationId: string, partnerId: string): Promise<PartnerWithProducts> {
+export async function fetchPartner(
+  organizationId: string,
+  partnerId: string,
+): Promise<PartnerWithProducts> {
   try {
-    const response = await apiClient().get(`/auth/organizations/${organizationId}/partners/${partnerId}`);
+    const response = await apiClient().get(
+      `/auth/organizations/${organizationId}/partners/${partnerId}`,
+    );
     if (!response.data.success) throw new Error(response.data.resp_msg);
     return response.data.data;
   } catch (error) {
@@ -157,10 +175,13 @@ export async function updatePartner(
     location?: string;
     description?: string;
     status?: "ACTIVE" | "INACTIVE" | "SUSPENDED";
-  }
+  },
 ): Promise<Partner> {
   try {
-    const response = await apiClient().put(`/auth/organizations/${organizationId}/partners/${partnerId}`, payload);
+    const response = await apiClient().put(
+      `/auth/organizations/${organizationId}/partners/${partnerId}`,
+      payload,
+    );
     if (!response.data.success) throw new Error(response.data.resp_msg);
     return response.data.data;
   } catch (error) {
@@ -168,9 +189,14 @@ export async function updatePartner(
   }
 }
 
-export async function deletePartner(organizationId: string, partnerId: string): Promise<void> {
+export async function deletePartner(
+  organizationId: string,
+  partnerId: string,
+): Promise<void> {
   try {
-    const response = await apiClient().delete(`/auth/organizations/${organizationId}/partners/${partnerId}`);
+    const response = await apiClient().delete(
+      `/auth/organizations/${organizationId}/partners/${partnerId}`,
+    );
     if (!response.data.success) throw new Error(response.data.resp_msg);
   } catch (error) {
     throw new Error(getErrorMessage(error));
@@ -179,10 +205,12 @@ export async function deletePartner(organizationId: string, partnerId: string): 
 
 export async function fetchPartnerProducts(
   organizationId: string,
-  partnerId: string
+  partnerId: string,
 ): Promise<OrganizationProduct[]> {
   try {
-    const response = await apiClient().get(`/auth/organizations/${organizationId}/partners/${partnerId}/products`);
+    const response = await apiClient().get(
+      `/auth/organizations/${organizationId}/partners/${partnerId}/products`,
+    );
     if (!response.data.success) throw new Error(response.data.resp_msg);
     return response.data.data || [];
   } catch (error) {
@@ -199,12 +227,12 @@ export async function createProductForOrganization(
     partner_id?: string;
     baseUrl?: string;
     allowedCallbacks?: string[];
-  }
+  },
 ): Promise<OrganizationProduct> {
   try {
     const response = await apiClient().post(
       `/auth/organizations/${organizationId}/products`,
-      payload
+      payload,
     );
     if (!response.data.success) throw new Error(response.data.resp_msg);
     return response.data.data;

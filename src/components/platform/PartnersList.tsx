@@ -21,7 +21,12 @@ export function PartnersList({ organizationId }: PartnersListProps) {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [partnerToDelete, setPartnerToDelete] = useState<Partner | null>(null);
 
-  const { data: partnersData, isLoading } = usePartners(organizationId, page, 10, search);
+  const { data: partnersData, isLoading } = usePartners(
+    organizationId,
+    page,
+    10,
+    search,
+  );
   const deleteMutation = useDeletePartner();
 
   const handleCreateNew = () => {
@@ -56,7 +61,11 @@ export function PartnersList({ organizationId }: PartnersListProps) {
   };
 
   if (isLoading) {
-    return <div className="p-8 text-center text-muted-foreground">Loading partners...</div>;
+    return (
+      <div className="p-8 text-center text-muted-foreground">
+        Loading partners...
+      </div>
+    );
   }
 
   const partners = partnersData?.partners || [];
@@ -103,8 +112,12 @@ export function PartnersList({ organizationId }: PartnersListProps) {
                     <div className="text-sm text-muted-foreground space-y-1">
                       {partner.email && <div>Email: {partner.email}</div>}
                       {partner.phone && <div>Phone: {partner.phone}</div>}
-                      {partner.location && <div>Location: {partner.location}</div>}
-                      {partner.description && <div>Description: {partner.description}</div>}
+                      {partner.location && (
+                        <div>Location: {partner.location}</div>
+                      )}
+                      {partner.description && (
+                        <div>Description: {partner.description}</div>
+                      )}
                     </div>
                   </div>
                   <div className="flex gap-2">

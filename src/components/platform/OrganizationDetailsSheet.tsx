@@ -26,7 +26,15 @@ import { PartnersList } from "./PartnersList";
 import { AddProductToOrganizationDialog } from "./AddProductToOrganizationDialog";
 import { EditProductDialog } from "./EditProductDialog";
 import type { PlatformOrganization } from "@/types/platform";
-import { Building2, Users, Trash2, Plus, Edit, Package, Handshake } from "lucide-react";
+import {
+  Building2,
+  Users,
+  Trash2,
+  Plus,
+  Edit,
+  Package,
+  Handshake,
+} from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -113,7 +121,9 @@ export function OrganizationDetailsSheet({
       onClose();
     } catch (error) {
       const errorMsg =
-        error instanceof Error ? error.message : "Failed to delete organization";
+        error instanceof Error
+          ? error.message
+          : "Failed to delete organization";
       toast.error(errorMsg);
     }
   };
@@ -348,7 +358,9 @@ export function OrganizationDetailsSheet({
 
               {/* Partners Tab */}
               <TabsContent value="partners" className="space-y-4 mt-4">
-                {organization && <PartnersList organizationId={organization.id} />}
+                {organization && (
+                  <PartnersList organizationId={organization.id} />
+                )}
               </TabsContent>
 
               {/* Members Tab */}
@@ -472,8 +484,15 @@ export function OrganizationDetailsSheet({
                               >
                                 {product.status}
                               </Badge>
-                              <Badge variant={product.partner ? "outline" : "default"} className="text-xs">
-                                {product.partner ? "Partner Product" : "Organization"}
+                              <Badge
+                                variant={
+                                  product.partner ? "outline" : "default"
+                                }
+                                className="text-xs"
+                              >
+                                {product.partner
+                                  ? "Partner Product"
+                                  : "Organization"}
                               </Badge>
                               {product.enrollment?.plan && (
                                 <Badge variant="outline">

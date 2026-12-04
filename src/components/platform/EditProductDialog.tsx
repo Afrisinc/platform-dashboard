@@ -47,7 +47,7 @@ export function EditProductDialog({
     "PROVISIONING" | "ACTIVE" | "SUSPENDED" | "DEPRECATED" | "COMING_SOON"
   >(product.enrollment?.status || "ACTIVE");
   const [plan, setPlan] = useState<"FREE" | "PRO" | "ENTERPRISE">(
-    product.enrollment?.plan || "FREE"
+    product.enrollment?.plan || "FREE",
   );
 
   const updateMutation = useUpdateOrganizationProduct();
@@ -85,7 +85,8 @@ export function EditProductDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>Edit Product</AlertDialogTitle>
           <AlertDialogDescription>
-            Update product and enrollment details for <strong>{product.name}</strong>
+            Update product and enrollment details for{" "}
+            <strong>{product.name}</strong>
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -132,7 +133,10 @@ export function EditProductDialog({
             <label htmlFor="status" className="text-sm font-medium">
               Product Status
             </label>
-            <Select value={status} onValueChange={(value: any) => setStatus(value)}>
+            <Select
+              value={status}
+              onValueChange={(value: any) => setStatus(value)}
+            >
               <SelectTrigger id="status">
                 <SelectValue />
               </SelectTrigger>
